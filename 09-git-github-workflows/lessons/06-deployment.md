@@ -79,7 +79,7 @@ Here's the full loop a professional front-end developer runs every day. You've l
 
 ```
 1. git pull                          # get the latest (Lesson 04)
-2. git switch -c my-feature          # branch off (Lesson 05)
+2. git checkout -b my-feature        # branch off (Lesson 05)
 3. ...edit files...                  # do the work (Lesson 03)
 4. git add . && git commit -m "..."  # snapshot it (Lesson 03)
 5. git push -u origin my-feature     # push the branch (Lesson 04/05)
@@ -87,7 +87,7 @@ Here's the full loop a professional front-end developer runs every day. You've l
       └─ Vercel builds a preview URL  # test it live (Lesson 06)
 7. Review → Merge the PR             # combine into main (Lesson 05)
       └─ Vercel auto-deploys to prod  # it's live! (Lesson 06)
-8. git switch main && git pull       # sync your machine (Lesson 04)
+8. git checkout main && git pull     # sync your machine (Lesson 04)
 ```
 
 That's the modern front-end workflow, end to end. **This is how real software ships.**

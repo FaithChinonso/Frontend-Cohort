@@ -33,11 +33,9 @@ A **branch** is a parallel copy of your project where you can experiment safely.
 **Why?** So `main` always works. You can have a half-finished feature on a branch without it affecting the live site.
 
 ```bash
-git branch                       # list branches (* marks the current one)
-git switch -c add-contact-link   # create a new branch AND switch to it
+git branch                          # list branches (* marks the current one)
+git checkout -b add-contact-link    # create a new branch AND move to it
 ```
-
-> Older tutorials use `git checkout -b add-contact-link` — it does the same thing. `switch` is the newer, clearer command.
 
 Now you're on `add-contact-link`. Make a change — e.g. add a new link in `index.html`:
 
@@ -55,8 +53,8 @@ git commit -m "Add email link"
 This commit lives **only** on your branch. Switch back to `main` and the change vanishes:
 
 ```bash
-git switch main      # the email link is gone here
-git switch add-contact-link   # ...and back
+git checkout main             # the email link is gone here
+git checkout add-contact-link # ...and back
 ```
 
 Same files, two parallel versions. That's the magic of branches.
@@ -105,7 +103,7 @@ After merging, delete the branch (GitHub offers a button) — it's served its pu
 Then bring the merged `main` back to your computer:
 
 ```bash
-git switch main
+git checkout main
 git pull            # your local main now has the email link
 ```
 
@@ -134,11 +132,11 @@ Conflicts feel scary the first time but they're just Git asking you to make a de
 
 ## Practice
 
-1. On `main`, create a branch: `git switch -c add-contact-link`.
+1. On `main`, create a branch: `git checkout -b add-contact-link`.
 2. Add a new link to `index.html`, commit it, and push the branch.
 3. Open a **pull request** on GitHub. Look at the **Files changed** diff.
 4. **Squash and merge** it. Delete the branch.
-5. Locally: `git switch main` → `git pull`. Confirm your change is now on `main`.
+5. Locally: `git checkout main` → `git pull`. Confirm your change is now on `main`.
 
 > Bonus: `git clone` your repo into a *different* folder (e.g. on your Desktop) to prove clone gives you a complete, ready-to-work copy.
 
@@ -149,8 +147,8 @@ Conflicts feel scary the first time but they're just Git asking you to make a de
 ```bash
 git clone <https-url>                  # copy a repo to your machine
 git branch                             # list branches
-git switch -c <name>                   # create + switch to a new branch
-git switch <name>                      # switch to an existing branch
+git checkout -b <name>                 # create a new branch and move to it
+git checkout <name>                    # move to an existing branch
 git push -u origin <branch>            # push a new branch to GitHub
 git merge <branch>                     # merge a branch into the current one
 ```
