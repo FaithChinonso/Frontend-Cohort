@@ -1,82 +1,32 @@
 # Lesson 05 — Collaboration
 
-**Goal:** Work the way real teams work. Set up SSH keys, clone a repo, create branches, open a pull request, and merge it. This is where Git goes from "personal backup" to "team superpower."
+**Goal:** Work the way real teams work. Clone a repo, create branches, open a pull request, and merge it. This is where Git goes from "personal backup" to "team superpower."
 
 ---
 
-## 1. SSH keys — stop typing passwords
+## 1. `git clone` — copy a repo to your machine
 
-Until now, pushing may have prompted you to log in. **SSH keys** fix that: they're a pair of cryptographic files that prove it's you, so GitHub trusts your machine automatically.
+So far you've *pushed* a project you already had. But usually you **start** by grabbing an existing repo from GitHub — a teammate's project, an open-source one, or your own on a new computer. That's what `clone` does: it downloads the full repo (all files **and** all history) in one command.
 
-You create a **key pair**: a **private key** (stays secret on your computer, never share it) and a **public key** (you give this to GitHub).
-
-### Step 1 — Check for existing keys
+On any repo's GitHub page, click the green **Code** button and copy the **HTTPS** URL (it starts with `https://`). Then:
 
 ```bash
-ls ~/.ssh
+git clone https://github.com/yourname/my-bio-site.git
 ```
 
-If you see `id_ed25519` and `id_ed25519.pub`, you already have keys — skip to Step 3.
+This creates a `my-bio-site` folder that's **already** connected to `origin` — no `git init`, no `git remote add` needed. Clone is how nearly every real project starts on your machine.
 
-### Step 2 — Generate a key
+### A note on HTTPS and logging in
 
-```bash
-ssh-keygen -t ed25519 -C "you@example.com"
-```
+We use **HTTPS URLs** throughout this course because they're the simplest to start with — cloning a public repo needs no setup at all.
 
-Press **Enter** at every prompt to accept the defaults (no passphrase is fine for practice). This creates the two files above.
+The one thing to know: the first time you **push** over HTTPS, GitHub asks you to prove it's you. As you saw in [Lesson 04](04-remotes-github.md#3-git-push-upload-your-commits), that's a **browser popup** or a **Personal Access Token** (GitHub no longer accepts your account password on the command line). Once you sign in, your computer remembers it and won't ask again.
 
-### Step 3 — Copy your PUBLIC key
-
-```bash
-# macOS
-pbcopy < ~/.ssh/id_ed25519.pub
-
-# Windows (Git Bash)
-cat ~/.ssh/id_ed25519.pub | clip
-
-# Linux
-cat ~/.ssh/id_ed25519.pub    # then select + copy the output
-```
-
-⚠️ Copy the `.pub` file — the **public** one. Never share the file without `.pub`.
-
-### Step 4 — Add it to GitHub
-
-1. GitHub → click your avatar → **Settings** → **SSH and GPG keys**.
-2. **New SSH key** → paste → **Add SSH key**.
-
-### Step 5 — Test it
-
-```bash
-ssh -T git@github.com
-```
-
-You should see: `Hi yourname! You've successfully authenticated...`
-
-Now use **SSH URLs** for remotes (they start with `git@github.com:` instead of `https://`). You can switch an existing repo:
-
-```bash
-git remote set-url origin git@github.com:yourname/my-bio-site.git
-```
-
-Pushes now happen with no password prompt. 🔑
+> **Going further (optional):** teams often switch to **SSH keys** later — a one-time setup that skips the login prompt entirely. You don't need it for this course; when you're curious, GitHub's ["Connecting with SSH"](https://docs.github.com/en/authentication/connecting-to-github-with-ssh) guide walks through it.
 
 ---
 
-## 2. `git clone` — copy a repo to your machine
-
-`clone` downloads a full repo (all files + all history) from GitHub to your computer. This is how you get *someone else's* project, or your own on a new machine.
-
-```bash
-git clone git@github.com:yourname/my-bio-site.git
-```
-
-This creates a `my-bio-site` folder, already connected to `origin` — no `git init` or `git remote add` needed. Clone is how every real project starts on your machine.
-
----
-
-## 3. Branching — work without breaking `main`
+## 2. Branching — work without breaking `main`
 
 A **branch** is a parallel copy of your project where you can experiment safely. Your stable code stays on `main`; you build new features on separate branches, then merge them back when they're ready.
 
@@ -119,7 +69,7 @@ git push -u origin add-contact-link
 
 ---
 
-## 4. Pull requests — propose your changes
+## 3. Pull requests — propose your changes
 
 A **pull request** (PR) says: *"Here are my changes on this branch — please review them and merge them into `main`."* It's the heart of team collaboration and code review.
 
@@ -138,7 +88,7 @@ On a real team, a teammate reviews your PR before it's merged. On a solo project
 
 ---
 
-## 5. Merging — combining branches
+## 4. Merging — combining branches
 
 **Merging** takes the commits from your branch and folds them into `main`.
 
@@ -157,15 +107,6 @@ Then bring the merged `main` back to your computer:
 ```bash
 git switch main
 git pull            # your local main now has the email link
-```
-
-### The command-line way
-
-You can also merge locally:
-
-```bash
-git switch main
-git merge add-contact-link
 ```
 
 ### Merge conflicts
@@ -193,22 +134,20 @@ Conflicts feel scary the first time but they're just Git asking you to make a de
 
 ## Practice
 
-1. Set up SSH keys and confirm `ssh -T git@github.com` greets you by name.
-2. On `main`, create a branch: `git switch -c add-contact-link`.
-3. Add a new link to `index.html`, commit it, and push the branch.
-4. Open a **pull request** on GitHub. Look at the **Files changed** diff.
-5. **Squash and merge** it. Delete the branch.
-6. Locally: `git switch main` → `git pull`. Confirm your change is now on `main`.
+1. On `main`, create a branch: `git switch -c add-contact-link`.
+2. Add a new link to `index.html`, commit it, and push the branch.
+3. Open a **pull request** on GitHub. Look at the **Files changed** diff.
+4. **Squash and merge** it. Delete the branch.
+5. Locally: `git switch main` → `git pull`. Confirm your change is now on `main`.
+
+> Bonus: `git clone` your repo into a *different* folder (e.g. on your Desktop) to prove clone gives you a complete, ready-to-work copy.
 
 ---
 
 ## Cheat sheet
 
 ```bash
-ssh-keygen -t ed25519 -C "you@email"   # make an SSH key pair
-ssh -T git@github.com                  # test SSH auth
-
-git clone <url>                        # copy a repo to your machine
+git clone <https-url>                  # copy a repo to your machine
 git branch                             # list branches
 git switch -c <name>                   # create + switch to a new branch
 git switch <name>                      # switch to an existing branch

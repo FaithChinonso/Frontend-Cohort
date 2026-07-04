@@ -56,7 +56,7 @@ The **first** push uses `-u origin main` (this links your local `main` branch to
 git push -u origin main
 ```
 
-The **first time**, GitHub asks you to log in. The easiest way for now is to sign in through the browser popup, or use a **Personal Access Token** as your password (GitHub no longer accepts your account password on the command line). In Lesson 05 we set up **SSH keys**, which skip the login prompt entirely — that's the smoother long-term option.
+The **first time**, GitHub asks you to log in. The easiest way is to sign in through the **browser popup** that appears, or use a **Personal Access Token** as your password (GitHub no longer accepts your account password on the command line). Once you sign in, your computer remembers it — you won't be asked again. (Advanced users sometimes set up **SSH keys** to skip the prompt entirely; you don't need that for this course.)
 
 After it finishes, **refresh your GitHub repo page** — your files are there! 🎉
 

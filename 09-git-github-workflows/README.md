@@ -22,7 +22,7 @@ Work through these **in order**. Each one builds on the last.
 | 02 | [Setup & Config](lessons/02-setup.md) | Install Git, set your name/email, and meet the sample project. |
 | 03 | [The Core Workflow](lessons/03-core-workflow.md) | `init`, `status`, `add`, `commit`, `log`, making changes, and shortcuts. |
 | 04 | [Remotes & GitHub](lessons/04-remotes-github.md) | Create a repo, `remote`, `push`, `pull`, README, `.gitignore`, the GitHub UI. |
-| 05 | [Collaboration](lessons/05-collaboration.md) | SSH keys, `clone`, branching, pull requests, and merging. |
+| 05 | [Collaboration](lessons/05-collaboration.md) | Cloning, branching, pull requests, and merging. |
 | 06 | [Deployment (CI/CD)](lessons/06-deployment.md) | Connect GitHub to Vercel and auto-deploy on every push. |
 
 ---
