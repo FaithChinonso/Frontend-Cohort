@@ -1,0 +1,25 @@
+# Example .gitignore for a small front-end project.
+# In Lesson 04 you'll rename this file to ".gitignore" inside your own
+# copy of sample-project/ (git only recognizes the exact name ".gitignore").
+
+# Dependencies — never commit these, they get reinstalled from package.json
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Environment secrets — API keys, passwords. NEVER commit these.
+.env
+.env.local
+
+# Operating-system junk files
+.DS_Store
+Thumbs.db
+
+# Editor settings
+.vscode/
+.idea/
+
+# Logs
+*.log
