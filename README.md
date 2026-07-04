@@ -18,7 +18,7 @@ That's it for now. We'll install more tools later when we get to TypeScript and 
 
 ## How the course is structured
 
-The course is split into **8 sections**. Each section is a folder that contains:
+The course is split into **9 sections**. Each section is a folder that contains:
 
 - `README.md` — the lesson. Read this first.
 - `starter/` — files with the skeleton already set up. **You write your code here.**
@@ -36,6 +36,7 @@ The course is split into **8 sections**. Each section is a folder that contains:
 | 06 | [JS + The DOM](06-js-dom/) | Making the page react to clicks. Filter and search recipes. |
 | 07 | [TypeScript](07-typescript/) | Adding types so your code is safer. |
 | 08 | [Tailwind CSS](08-tailwind/) | Styling faster with utility classes. |
+| 09 | [Git & GitHub Workflows](09-git-github-workflows/) | Version control, GitHub, branching, pull requests, and deploying with Vercel. |
 
 ### Printable references
 
@@ -53,6 +54,7 @@ Throughout the course we build the same website piece by piece:
 - **Sections 5–6** — add a search bar and category filter that actually works
 - **Section 7** — convert our JavaScript to TypeScript
 - **Section 8** — rebuild the styles using Tailwind CSS
+- **Section 9** — learn the Git & GitHub workflow and deploy a site live with Vercel (uses its own tiny sample site, not Tasty Bites)
 
 Each section builds on the one before. **Don't skip ahead.**
 
